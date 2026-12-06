@@ -753,6 +753,21 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ error: 'An unexpected server error occurred' });
 });
 
+app.use((err, _req, res, _next) => {
+  // Serve React frontend
+const clientDistPath = path.resolve('../client/dist');
+
+app.use(express.static(clientDistPath));
+
+// Handle React dashboard routes
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+
+  res.sendFile(path.join(clientDistPath, 'index.html'));
+});
+
 await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/floodguard');
 startLiveDataIngestion();
 startWhatsAppAgent();
