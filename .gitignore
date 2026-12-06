@@ -3,9 +3,13 @@
 
 # Local environment files. Keep only the credential-free templates.
 .env
+.env.local
+.env.*.local
 .env.*
 !.env.example
 **/.env
+**/.env.local
+**/.env.*.local
 **/.env.*
 !**/.env.example
 
