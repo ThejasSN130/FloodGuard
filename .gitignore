@@ -1,0 +1,38 @@
+# Dependencies
+**/node_modules/
+
+# Local environment files. Keep only the credential-free templates.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build output and coverage
+**/dist/
+**/build/
+**/coverage/
+
+# User uploads and runtime data
+server/uploads/
+server/private-uploads/
+**/uploads/
+**/private-uploads/
+
+# Local editor and operating-system files
+.vscode/
+**/.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs, caches, and local secrets/certificates
+*.log
+**/*.log
+npm-debug.log*
+.cache/
+**/.cache/
+*.pem
+*.key
+*.p12
+*.pfx
